@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Stop'
+$ErrorActionPreference = 'Continue'
 
 $Root = Split-Path -Parent $PSScriptRoot
 Set-Location $Root
@@ -16,11 +16,12 @@ Write-Host '=== 1/4 Verificando login no GitHub ===' -ForegroundColor Cyan
 & $ghExe auth status 2>$null
 if ($LASTEXITCODE -ne 0) {
     Write-Host 'Abrindo login oficial do GitHub no navegador...' -ForegroundColor Yellow
-    & $ghExe auth login --web --git-protocol https --hostname github.com
+    & $ghExe auth login --web --git-protocol https --hostname github.com --scopes workflow
     if ($LASTEXITCODE -ne 0) {
         throw 'Login no GitHub cancelado ou falhou.'
     }
 }
+& $ghExe auth setup-git 2>$null
 
 Write-Host '=== 2/4 Enviando projeto nativo iOS para o GitHub ===' -ForegroundColor Cyan
 $hasRemote = $false
