@@ -1,0 +1,8 @@
+node_modules/
+dist/
+data/
+build_ios/
+release-ipa/
+.DS_Store
+*.ipa
+ios/App/Pods/
