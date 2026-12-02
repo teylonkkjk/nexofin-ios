@@ -1,41 +1,28 @@
-# Como gerar e instalar o app nativo (.ipa) no seu iPhone 16 pelo Windows
+# Como gerar e instalar o app nativo (.ipa) no seu iPhone 16 via USB
 
-O **NexoFin** agora é um projeto nativo **iOS (Capacitor + Xcode / Swift Package Manager em `ios/App`)**, **100% zerado (sem nenhum dado fictício)** e pronto para rodar offline no seu iPhone sem precisar de navegador ou servidor web.
-
-Como a Apple permite compilar o binário `.ipa` apenas no **Xcode em macOS**, deixamos pronto o workflow automático gratuito no **GitHub Actions (`macos-latest`)** em [`.github/workflows/build-ios-ipa.yml`](.github/workflows/build-ios-ipa.yml).
+O **NexoFin** já está estruturado como aplicativo nativo **iOS (Capacitor + Xcode / Swift Package Manager em `ios/App`)**, **100% limpo sem dados fictícios** e pronto para rodar offline no seu **iPhone 16** sem depender de navegador ou servidor web.
 
 ---
 
-## Passo 1 — Gerar o arquivo `NexoFin-iOS.ipa` na nuvem (grátis, sem Mac)
+## Passo 1 — Gerar e baixar o `NexoFin-iOS.ipa` com 1 clique
 
-1. Crie um repositório no seu **GitHub** (pode ser **Privado**).
-2. Envie esta pasta (`nexofin-ios`) para o repositório (na branch `main`):
-   ```powershell
-   git init
-   git add .
-   git commit -m "NexoFin iOS nativo"
-   git branch -M main
-   git remote add origin https://github.com/SEU_USUARIO/nexofin-ios.git
-   git push -u origin main
-   ```
-3. No GitHub, abra a aba **Actions** -> **Build NexoFin iOS IPA** (ele inicia automaticamente no push, ou clique em **Run workflow**).
-4. Ao concluir (~3 a 5 minutos), baixe o artifact **`NexoFin-iOS-ipa`** na parte inferior da execução e extraia o arquivo **`NexoFin-iOS.ipa`**.
+1. Dê duplo clique em [`publicar-e-gerar-ipa.bat`](publicar-e-gerar-ipa.bat) (ou execute `powershell -File scripts\build_and_download_ipa.ps1`).
+2. Na primeira execução, o **GitHub CLI (`gh`)** abrirá seu navegador para você confirmar o **login oficial na sua conta GitHub**.
+3. Depois disso, o script faz tudo sozinho:
+   - cria o repositório privado `nexofin-ios` no seu GitHub e envia o código (`main`);
+   - acompanha a compilação nativa no **macOS (`macos-latest`)** via [`.github/workflows/build-ios-ipa.yml`](.github/workflows/build-ios-ipa.yml);
+   - baixa o arquivo **`NexoFin-iOS.ipa`** direto para a pasta `release-ipa\` e abre o **Sideloadly** automaticamente.
 
 ---
 
-## Passo 2 — Instalar o `.ipa` direto no seu iPhone 16 via USB (Windows)
+## Passo 2 — Instalar no iPhone 16 conectado via USB (Sideloadly)
 
-Use o **Sideloadly** (gratuito no Windows, sem jailbreak e funciona com Apple ID comum gratuita):
-
-1. Baixe e instale o **Sideloadly** (versão Windows 64-bit) e tenha o **Apple Mobile Device Support** (instalado junto com iTunes tradicional da Apple ou *Dispositivos Apple* — lembre de usar a versão não-Store caso o Sideloadly peça o driver).
-2. Conecte seu **iPhone 16** no cabo USB e toque em **"Confiar neste computador"** no iPhone.
-3. Abra o **Sideloadly**:
-   - **iDevice:** selecione seu `iPhone` conectado no USB.
-   - **IPA:** arraste o arquivo **`NexoFin-iOS.ipa`**.
-   - **Apple ID:** informe seu Apple ID e clique em **Start** (o Sideloadly assina com seu certificado gratuito e instala diretamente na tela inicial do iPhone).
-4. No iPhone 16, antes de abrir pela primeira vez:
-   - Vá em **Ajustes -> Geral -> Gestão de VPN e Dispositivo**.
-   - Toque no seu e-mail Apple ID em *App de Desenvolvedor* e toque em **Confiar**.
-5. Pronto! O ícone nativo **NexoFin** estará instalado na tela do seu iPhone 16, rodando **100% offline** sem abrir Safari nem depender de PC ou web.
-
-> **Dica (Modo Desenvolvedor no iOS):** Em versões recentes do iOS, caso apareça aviso de *Modo Desenvolvedor necessário*, ative em **Ajustes -> Privacidade e Segurança -> Modo Desenvolvedor** e reinicie o iPhone.
+1. Conecte o **iPhone 16** via cabo USB e toque em **"Confiar neste computador"** no iPhone.
+2. No **Sideloadly**:
+   - Em **iDevice**, selecione seu `iPhone` conectado no USB;
+   - Arraste o arquivo **`release-ipa\NexoFin-iOS.ipa`** para o campo **IPA**;
+   - Informe seu **Apple ID** (pode ser Apple ID gratuito comum) e clique em **Start** (confirme o código 2FA se a Apple pedir).
+3. No **iPhone 16** (apenas na primeira vez):
+   - Abra **Ajustes -> Geral -> Gestão de VPN e Dispositivo**, toque no seu Apple ID e toque em **Confiar**.
+   - Se o iOS pedir *Modo Desenvolvedor*, ative em **Ajustes -> Privacidade e Segurança -> Modo Desenvolvedor**.
+4. Pronto! O ícone nativo **NexoFin** aparecerá na tela inicial do seu iPhone 16 e funcionará **100% offline**.
