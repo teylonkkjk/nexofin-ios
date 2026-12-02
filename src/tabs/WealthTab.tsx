@@ -67,6 +67,7 @@ export function WealthTab({
   const {
     vault,
     isNativeIos,
+    hasPcSync,
     syncState,
     pushToServer,
     pullFromServer,
@@ -603,42 +604,46 @@ export function WealthTab({
             <div className="card form-grid">
               <div className="section-head" style={{ marginBottom: 0 }}>
                 <h3 className="section-title">
-                  {syncState.serverOnline ? (
+                  {!hasPcSync || syncState.serverOnline ? (
                     <Cloud size={16} color="var(--accent)" />
                   ) : (
                     <CloudOff size={16} color="var(--text-secondary)" />
                   )}
-                  Sincronização Wi-Fi com seu PC
+                  {hasPcSync ? 'Sincronização Wi-Fi com seu PC' : 'Instalação Permanente no iPhone'}
                 </h3>
-                <span className={`pill ${syncState.serverOnline ? 'good' : ''}`}>
-                  {syncState.serverOnline ? 'PC Conectado' : 'Offline Local'}
-                </span>
+                {hasPcSync && (
+                  <span className={`pill ${syncState.serverOnline ? 'good' : ''}`}>
+                    {syncState.serverOnline ? 'PC Conectado' : 'Offline Local'}
+                  </span>
+                )}
               </div>
 
-              <div style={{ display: 'flex', gap: 8 }}>
-                <button
-                  type="button"
-                  className="btn btn-primary btn-sm"
-                  style={{ flex: 1 }}
-                  onClick={async () => {
-                    const ok = await pushToServer();
-                    setNotice(ok ? 'Enviado para o PC com sucesso!' : 'Inicie iniciar-no-iphone.bat no PC.');
-                  }}
-                >
-                  <Upload size={14} /> Enviar p/ PC
-                </button>
-                <button
-                  type="button"
-                  className="btn btn-sm"
-                  style={{ flex: 1 }}
-                  onClick={async () => {
-                    const ok = await pullFromServer();
-                    setNotice(ok ? 'Atualizado a partir do PC!' : 'Sem dados novos no PC.');
-                  }}
-                >
-                  <RefreshCw size={14} /> Puxar do PC
-                </button>
-              </div>
+              {hasPcSync && (
+                <div style={{ display: 'flex', gap: 8 }}>
+                  <button
+                    type="button"
+                    className="btn btn-primary btn-sm"
+                    style={{ flex: 1 }}
+                    onClick={async () => {
+                      const ok = await pushToServer();
+                      setNotice(ok ? 'Enviado para o PC com sucesso!' : 'Inicie iniciar-no-iphone.bat no PC.');
+                    }}
+                  >
+                    <Upload size={14} /> Enviar p/ PC
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-sm"
+                    style={{ flex: 1 }}
+                    onClick={async () => {
+                      const ok = await pullFromServer();
+                      setNotice(ok ? 'Atualizado a partir do PC!' : 'Sem dados novos no PC.');
+                    }}
+                  >
+                    <RefreshCw size={14} /> Puxar do PC
+                  </button>
+                </div>
+              )}
 
               <button type="button" className="btn btn-block" onClick={onOpenInstall}>
                 <Smartphone size={16} color="var(--accent)" />

@@ -65,6 +65,7 @@ interface AddTransactionInput {
 interface FinanceContextValue {
   vault: FinanceVault;
   isNativeIos: boolean;
+  hasPcSync: boolean;
   selectedMonth: string;
   setSelectedMonth: (monthKey: string) => void;
   locked: boolean;
@@ -150,8 +151,21 @@ function loadInitialVault(): FinanceVault {
   return createEmptyVault();
 }
 
+function isLocalPcServerHost(): boolean {
+  if (typeof window === 'undefined') return false;
+  const host = window.location.hostname;
+  return (
+    host === 'localhost' ||
+    host === '127.0.0.1' ||
+    /^192\.168\./.test(host) ||
+    /^10\./.test(host) ||
+    /^172\.(1[6-9]|2\d|3[01])\./.test(host)
+  );
+}
+
 export function FinanceProvider({ children }: { children: React.ReactNode }) {
   const isNativeIos = Capacitor.isNativePlatform();
+  const hasPcSync = !isNativeIos && isLocalPcServerHost();
   const [vault, setVault] = useState<FinanceVault>(loadInitialVault);
   const [selectedMonth, setSelectedMonthState] = useState<string>(() =>
     getMonthKey(todayISO()),
@@ -311,15 +325,15 @@ export function FinanceProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
-  // Verifica disponibilidade do servidor local ao iniciar (desabilitado no app nativo iOS)
+  // Verifica disponibilidade do servidor local apenas quando acessado via PC/LAN
   useEffect(() => {
-    if (isNativeIos) return;
+    if (!hasPcSync) return;
     refreshServerInfo();
-  }, [isNativeIos, refreshServerInfo]);
+  }, [hasPcSync, refreshServerInfo]);
 
   // Auto-sync silencioso (debounced) quando autoSync estiver ativo e o servidor estiver disponível
   useEffect(() => {
-    if (isNativeIos || !vault.appSettings.autoSync || !syncState.serverOnline) return;
+    if (!hasPcSync || !vault.appSettings.autoSync || !syncState.serverOnline) return;
     const timer = window.setTimeout(() => {
       fetch('/api/vault', {
         method: 'PUT',
@@ -884,6 +898,7 @@ export function FinanceProvider({ children }: { children: React.ReactNode }) {
     () => ({
       vault,
       isNativeIos,
+      hasPcSync,
       selectedMonth,
       setSelectedMonth,
       locked,
@@ -933,6 +948,7 @@ export function FinanceProvider({ children }: { children: React.ReactNode }) {
     [
       vault,
       isNativeIos,
+      hasPcSync,
       selectedMonth,
       setSelectedMonth,
       locked,

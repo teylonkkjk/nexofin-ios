@@ -10,13 +10,18 @@ export function IphoneInstallModal({
   open: boolean;
   onClose: () => void;
 }) {
-  const { syncState, refreshServerInfo } = useFinance();
+  const { hasPcSync, syncState, refreshServerInfo } = useFinance();
   const [qrDataUrl, setQrDataUrl] = useState<string>('');
   const [copied, setCopied] = useState(false);
 
+  const cleanCurrentUrl =
+    typeof window !== 'undefined'
+      ? window.location.origin + window.location.pathname.replace(/index\.html$/, '')
+      : '';
+  const isHttpsRemote =
+    typeof window !== 'undefined' && window.location.protocol === 'https:';
   const targetUrl =
-    syncState.lanUrl ||
-    (typeof window !== 'undefined' ? window.location.origin : '');
+    (hasPcSync && syncState.lanUrl) || cleanCurrentUrl;
 
   useEffect(() => {
     if (!open || !targetUrl) return;
@@ -88,9 +93,11 @@ export function IphoneInstallModal({
             )}
 
             <div style={{ fontSize: 12.5, color: 'var(--text-secondary)' }}>
-              {syncState.serverOnline
-                ? 'Conecte o iPhone no mesmo Wi-Fi do PC e aponte a Câmera:'
-                : 'Inicie iniciar-no-iphone.bat no PC para liberar o endereço Wi-Fi da rede local:'}
+              {isHttpsRemote
+                ? 'Aponte a Câmera do iPhone para abrir no Safari e instalar offline (não precisa do PC ligado):'
+                : syncState.serverOnline
+                  ? 'Conecte o iPhone no mesmo Wi-Fi do PC e aponte a Câmera:'
+                  : 'Inicie iniciar-no-iphone.bat no PC para liberar o endereço Wi-Fi da rede local:'}
             </div>
 
             <div

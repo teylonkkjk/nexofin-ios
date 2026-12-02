@@ -33,6 +33,7 @@ function AppShell() {
   const {
     vault,
     isNativeIos,
+    hasPcSync,
     selectedMonth,
     setSelectedMonth,
     locked,
@@ -92,16 +93,21 @@ function AppShell() {
                       width: 7,
                       height: 7,
                       borderRadius: '50%',
-                      background: syncState.serverOnline ? '#10B981' : '#64748B',
+                      background:
+                        isNativeIos || !hasPcSync || syncState.serverOnline
+                          ? '#10B981'
+                          : '#64748B',
                       display: 'inline-block',
                     }}
                   />
                   <span>
                     {isNativeIos
                       ? 'App Nativo iOS • 100% Offline'
-                      : syncState.serverOnline
-                        ? 'Sync Wi-Fi ativo'
-                        : 'Armazenamento local'}
+                      : !hasPcSync
+                        ? 'App Offline HTTPS • Seguro'
+                        : syncState.serverOnline
+                          ? 'Sync Wi-Fi ativo'
+                          : 'Armazenamento local'}
                   </span>
                 </div>
               </div>
