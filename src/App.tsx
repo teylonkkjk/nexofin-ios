@@ -112,7 +112,7 @@ function AppShell() {
           {/* Top Bar */}
           <header className="top-header">
             <div className="brand-row">
-              <div className="brand-badge">NF</div>
+              <div className="brand-badge">RS</div>
               <div style={{ minWidth: 0 }}>
                 <div className="brand-greeting">
                   Olá, {vault.appSettings.userName || 'Você'}

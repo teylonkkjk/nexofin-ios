@@ -1,12 +1,12 @@
-# NexoFin — App Financeiro Pessoal Nativo para Android, Xiaomi e iPhone
+# RS Finance — App Financeiro Pessoal Nativo para Android, Xiaomi e iPhone
 
 Aplicativo financeiro pessoal completo construído com **React + TypeScript + Capacitor (`android/` e `ios/App`)**, iniciando **100% limpo com os seus dados reais (zero dados fictícios)** e pronto para gerar tanto o **`.apk` universal para Android (Xiaomi, Samsung, Motorola, Pixel)** quanto o **`.ipa` para iPhone**.
 
 ## Instalação nativa no Android / Xiaomi (`.apk`)
 
 Consulte o guia completo em [INSTALAR_APK_ANDROID.md](INSTALAR_APK_ANDROID.md):
-- Workflow automático gratuito no Ubuntu: [`.github/workflows/build-android-apk.yml`](.github/workflows/build-android-apk.yml) (gera `NexoFin-Android.apk`).
-- Script 1-clique no Windows: [`publicar-e-gerar-apk.bat`](publicar-e-gerar-apk.bat) — envia para o GitHub, compila e baixa o `release-apk\NexoFin-Android.apk` pronto para instalar em qualquer Android (MIUI/HyperOS, One UI, Android 8.0+).
+- Workflow automático gratuito no Ubuntu: [`.github/workflows/build-android-apk.yml`](.github/workflows/build-android-apk.yml) (gera `RS-Finance-Android.apk`).
+- Script 1-clique no Windows: [`publicar-e-gerar-apk.bat`](publicar-e-gerar-apk.bat) — envia para o GitHub, compila e baixa o `release-apk\RS-Finance-Android.apk` pronto para instalar em qualquer Android (MIUI/HyperOS, One UI, Android 8.0+).
 
 ## Instalação nativa no iPhone 16 (`.ipa`)
 

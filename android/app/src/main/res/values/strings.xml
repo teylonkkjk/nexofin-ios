@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">NexoFin</string>
-    <string name="title_activity_main">NexoFin</string>
+    <string name="app_name">RS Finance</string>
+    <string name="title_activity_main">RS Finance</string>
     <string name="package_name">com.nexofin.app</string>
     <string name="custom_url_scheme">com.nexofin.app</string>
 </resources>

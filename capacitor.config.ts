@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'com.nexofin.app',
-  appName: 'NexoFin',
+  appName: 'RS Finance',
   webDir: 'dist',
   server: {
     androidScheme: 'https',

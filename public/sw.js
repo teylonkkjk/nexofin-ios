@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nexofin-v3';
+const CACHE_NAME = 'rs-finance-v4';
 const APP_SHELL = [
   './',
   './index.html',

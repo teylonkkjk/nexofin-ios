@@ -54,7 +54,7 @@ export function PinLockScreen() {
 
       <div style={{ textAlign: 'center' }}>
         <h2 style={{ margin: 0, fontSize: 20 }}>
-          NexoFin · {vault.appSettings.userName}
+          RS Finance · {vault.appSettings.userName}
         </h2>
         <p
           style={{

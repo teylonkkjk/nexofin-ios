@@ -1,4 +1,4 @@
-name: Build NexoFin Android APK
+name: Build RS Finance Android APK
 
 on:
   workflow_dispatch:
@@ -60,18 +60,18 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleRelease --no-daemon
 
-      - name: Package NexoFin-Android.apk
+      - name: Package RS-Finance-Android.apk
         run: |
           APK_PATH=$(find android/app/build/outputs/apk/release -name "*.apk" | head -n 1)
           if [ -z "$APK_PATH" ]; then
             echo "APK not found!"
             exit 1
           fi
-          cp "$APK_PATH" NexoFin-Android.apk
-          ls -lh NexoFin-Android.apk
+          cp "$APK_PATH" RS-Finance-Android.apk
+          ls -lh RS-Finance-Android.apk
 
-      - name: Upload NexoFin-Android.apk artifact
+      - name: Upload RS-Finance-Android.apk artifact
         uses: actions/upload-artifact@v4
         with:
-          name: NexoFin-Android-apk
-          path: NexoFin-Android.apk
+          name: RS-Finance-Android-apk
+          path: RS-Finance-Android.apk

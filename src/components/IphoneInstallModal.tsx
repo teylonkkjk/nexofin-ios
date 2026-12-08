@@ -242,7 +242,7 @@ export function IphoneInstallModal({
               >
                 <li>
                   <strong style={{ color: 'var(--text-primary)' }}>Pelo APK nativo (100% offline):</strong>{' '}
-                  gere <code style={{ color: 'var(--accent)' }}>NexoFin-Android.apk</code>{' '}
+                  gere <code style={{ color: 'var(--accent)' }}>RS-Finance-Android.apk</code>{' '}
                   com <code style={{ color: 'var(--accent)' }}>publicar-e-gerar-apk.bat</code>{' '}
                   e envie o arquivo para o celular (WhatsApp/USB) para instalar.
                 </li>
@@ -280,7 +280,7 @@ export function IphoneInstallModal({
                   <strong style={{ color: 'var(--text-primary)' }}>Compartilhar</strong> na barra inferior.
                 </li>
                 <li>
-                  Escolha <strong style={{ color: 'var(--accent)' }}>"Adicionar à Tela de Início"</strong> — o NexoFin abre em tela cheia e funciona até offline.
+                  Escolha <strong style={{ color: 'var(--accent)' }}>"Adicionar à Tela de Início"</strong> — o RS Finance abre em tela cheia e funciona até offline.
                 </li>
               </ol>
             </div>

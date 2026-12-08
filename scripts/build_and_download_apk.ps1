@@ -107,7 +107,7 @@ if (-not $hasRemote) {
     $dirty = git status --porcelain
     if ($dirty) {
         git add .
-        git commit -m 'Atualizacao NexoFin Android e iOS'
+        git commit -m 'Atualizacao RS Finance Android e iOS'
     }
     git push -u origin main
     if ($LASTEXITCODE -ne 0) {
@@ -115,7 +115,7 @@ if (-not $hasRemote) {
     }
 }
 
-Write-Host '=== 4/5 Compilando NexoFin-Android.apk no GitHub Actions ===' -ForegroundColor Cyan
+Write-Host '=== 4/5 Compilando RS-Finance-Android.apk no GitHub Actions ===' -ForegroundColor Cyan
 Start-Sleep -Seconds 4
 $runId = $null
 for ($i = 0; $i -lt 15; $i++) {
@@ -131,7 +131,7 @@ for ($i = 0; $i -lt 15; $i++) {
 }
 
 if (-not $runId) {
-    Write-Host 'Disparando workflow Build NexoFin Android APK manualmente...'
+    Write-Host 'Disparando workflow Build RS Finance Android APK manualmente...'
     & $ghExe workflow run build-android-apk.yml --ref main
     Start-Sleep -Seconds 5
     $runs = (& $ghExe run list --workflow build-android-apk.yml --branch main --limit 1 --json databaseId | ConvertFrom-Json)
@@ -148,16 +148,16 @@ if ($LASTEXITCODE -ne 0) {
     throw "O build Android falhou. Veja os detalhes no GitHub Actions (Run $runId)."
 }
 
-Write-Host '=== 5/5 Baixando NexoFin-Android.apk ===' -ForegroundColor Cyan
+Write-Host '=== 5/5 Baixando RS-Finance-Android.apk ===' -ForegroundColor Cyan
 $outDir = Join-Path $Root 'release-apk'
 if (Test-Path $outDir) {
     Remove-Item -Recurse -Force $outDir
 }
 New-Item -ItemType Directory -Path $outDir | Out-Null
 
-& $ghExe run download $runId --name NexoFin-Android-apk --dir $outDir
+& $ghExe run download $runId --name RS-Finance-Android-apk --dir $outDir
 if ($LASTEXITCODE -ne 0) {
-    throw 'Falha ao baixar o artifact NexoFin-Android-apk.'
+    throw 'Falha ao baixar o artifact RS-Finance-Android-apk.'
 }
 
 $apkFile = Get-ChildItem -Path $outDir -Recurse -Filter '*.apk' | Select-Object -First 1

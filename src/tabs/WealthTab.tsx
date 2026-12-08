@@ -176,7 +176,7 @@ export function WealthTab({
   const handleExportJSON = () => {
     const raw = exportVaultJSON(vault);
     void exportTextFile(
-      `nexofin-backup-${new Date().toISOString().slice(0, 10)}.json`,
+      `rs-finance-backup-${new Date().toISOString().slice(0, 10)}.json`,
       raw,
       'application/json',
     );

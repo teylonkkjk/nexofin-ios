@@ -114,7 +114,7 @@ export function TransactionsTab({
   const handleExportCSV = () => {
     const csv = exportTransactionsCSV(vault, selectedMonth);
     void exportTextFile(
-      `nexofin-extrato-${selectedMonth}.csv`,
+      `rs-finance-extrato-${selectedMonth}.csv`,
       csv,
       'text/csv;charset=utf-8',
     );

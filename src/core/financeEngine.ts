@@ -665,7 +665,7 @@ export function computeFinancialHealth(
         {
           priority: 'low',
           title: 'Registre sua renda e gastos do mês',
-          detail: 'Com os primeiros lançamentos, o NexoFin calcula sua nota de saúde financeira e limites diários automaticamente.',
+          detail: 'Com os primeiros lançamentos, o RS Finance calcula sua nota de saúde financeira e limites diários automaticamente.',
         },
       ],
     };
