@@ -1,7 +1,7 @@
 {
   "name": "NexoFin — Finanças Pessoais",
   "short_name": "NexoFin",
-  "description": "Controle financeiro pessoal completo para iPhone: orçamento 50/30/20, cartões de crédito, quitação de dívidas, metas e patrimônio.",
+  "description": "Controle financeiro pessoal completo para Android, Xiaomi e iPhone: orçamento 50/30/20, cartões de crédito, quitação de dívidas, metas e patrimônio.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -19,13 +19,25 @@
       "src": "./icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
     },
     {
       "src": "./icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

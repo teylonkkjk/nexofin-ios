@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
 import { CategoryIcon } from '../components/CategoryIcon';
+import { exportTextFile } from '../core/fileExport';
 import { getTransactionCompetenceMonth } from '../core/financeEngine';
 import {
   exportTransactionsCSV,
@@ -112,13 +113,11 @@ export function TransactionsTab({
 
   const handleExportCSV = () => {
     const csv = exportTransactionsCSV(vault, selectedMonth);
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `nexofin-extrato-${selectedMonth}.csv`;
-    a.click();
-    URL.revokeObjectURL(url);
+    void exportTextFile(
+      `nexofin-extrato-${selectedMonth}.csv`,
+      csv,
+      'text/csv;charset=utf-8',
+    );
   };
 
   const handleStatementFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -275,7 +274,7 @@ export function TransactionsTab({
               <input
                 ref={fileInputRef}
                 type="file"
-                accept=".csv,.ofx,.txt"
+                accept=".csv,.ofx,.txt,text/csv,text/plain,application/octet-stream"
                 style={{ display: 'none' }}
                 onChange={handleStatementFile}
               />

@@ -18,6 +18,7 @@ import { IphoneInstallModal } from './components/IphoneInstallModal';
 import { PinLockScreen } from './components/PinLockScreen';
 import { QuickAddSheet } from './components/QuickAddSheet';
 import { StartFreshModal } from './components/StartFreshModal';
+import './core/fileExport';
 import { getMonthLabelBR, shiftMonth } from './core/money';
 import type { Transaction, TransactionKind } from './core/types';
 import { FinanceProvider, useFinance } from './store/useFinanceStore';
@@ -32,7 +33,8 @@ type MainTab = 'home' | 'transactions' | 'cards' | 'planning' | 'wealth';
 function AppShell() {
   const {
     vault,
-    isNativeIos,
+    isNativeApp,
+    nativePlatform,
     hasPcSync,
     selectedMonth,
     setSelectedMonth,
@@ -57,6 +59,34 @@ function AppShell() {
       setInstallOpen(true);
     }
   }, []);
+
+  // Suporte ao botão/gesto Voltar no Android (Xiaomi MIUI/HyperOS e demais)
+  useEffect(() => {
+    window.__nexofinHandleBack = () => {
+      if (quickAddOpen) {
+        setQuickAddOpen(false);
+        setEditingTx(null);
+        setQuickAddCardId(undefined);
+        return true;
+      }
+      if (installOpen) {
+        setInstallOpen(false);
+        return true;
+      }
+      if (startFreshOpen) {
+        setStartFreshOpen(false);
+        return true;
+      }
+      if (tab !== 'home') {
+        setTab('home');
+        return true;
+      }
+      return false;
+    };
+    return () => {
+      delete window.__nexofinHandleBack;
+    };
+  }, [quickAddOpen, installOpen, startFreshOpen, tab]);
 
   if (locked) {
     return <PinLockScreen />;
@@ -94,33 +124,35 @@ function AppShell() {
                       height: 7,
                       borderRadius: '50%',
                       background:
-                        isNativeIos || !hasPcSync || syncState.serverOnline
+                        isNativeApp || !hasPcSync || syncState.serverOnline
                           ? '#10B981'
                           : '#64748B',
                       display: 'inline-block',
                     }}
                   />
                   <span>
-                    {isNativeIos
-                      ? 'App Nativo iOS • 100% Offline'
-                      : !hasPcSync
-                        ? 'App Offline HTTPS • Seguro'
-                        : syncState.serverOnline
-                          ? 'Sync Wi-Fi ativo'
-                          : 'Armazenamento local'}
+                    {nativePlatform === 'android'
+                      ? 'App Nativo Android • 100% Offline'
+                      : nativePlatform === 'ios'
+                        ? 'App Nativo iOS • 100% Offline'
+                        : !hasPcSync
+                          ? 'App Offline HTTPS • Seguro'
+                          : syncState.serverOnline
+                            ? 'Sync Wi-Fi ativo'
+                            : 'Armazenamento local'}
                   </span>
                 </div>
               </div>
             </div>
 
             <div className="header-actions">
-              {!isNativeIos && (
+              {!isNativeApp && (
                 <button
                   type="button"
                   className="icon-btn accent"
                   onClick={() => setInstallOpen(true)}
-                  title="Abrir QR Code para iPhone"
-                  aria-label="Abrir QR Code para iPhone"
+                  title="Instalar no celular (Android / iPhone)"
+                  aria-label="Instalar no celular (Android / iPhone)"
                 >
                   <QrCode size={17} />
                 </button>

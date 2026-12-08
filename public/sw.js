@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nexofin-ios-v2';
+const CACHE_NAME = 'nexofin-v3';
 const APP_SHELL = [
   './',
   './index.html',

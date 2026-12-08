@@ -1,4 +1,4 @@
-import { Capacitor } from '@capacitor/core';
+import { Capacitor, SystemBars, SystemBarsStyle } from '@capacitor/core';
 import React, {
   createContext,
   useCallback,
@@ -62,9 +62,13 @@ interface AddTransactionInput {
   notes?: string;
 }
 
+export type NativePlatform = 'ios' | 'android' | 'web';
+
 interface FinanceContextValue {
   vault: FinanceVault;
   isNativeIos: boolean;
+  isNativeApp: boolean;
+  nativePlatform: NativePlatform;
   hasPcSync: boolean;
   selectedMonth: string;
   setSelectedMonth: (monthKey: string) => void;
@@ -164,8 +168,14 @@ function isLocalPcServerHost(): boolean {
 }
 
 export function FinanceProvider({ children }: { children: React.ReactNode }) {
-  const isNativeIos = Capacitor.isNativePlatform();
-  const hasPcSync = !isNativeIos && isLocalPcServerHost();
+  const isNativeApp = Capacitor.isNativePlatform();
+  const nativePlatform: NativePlatform = isNativeApp
+    ? Capacitor.getPlatform() === 'android'
+      ? 'android'
+      : 'ios'
+    : 'web';
+  const isNativeIos = nativePlatform === 'ios';
+  const hasPcSync = !isNativeApp && isLocalPcServerHost();
   const [vault, setVault] = useState<FinanceVault>(loadInitialVault);
   const [selectedMonth, setSelectedMonthState] = useState<string>(() =>
     getMonthKey(todayISO()),
@@ -188,7 +198,7 @@ export function FinanceProvider({ children }: { children: React.ReactNode }) {
     }
   }, [vault]);
 
-  // Aplica tema (Dark / Light) no elemento raiz e atualiza theme-color do Safari iOS
+  // Aplica tema (Dark / Light) no elemento raiz e atualiza theme-color / barras do sistema
   useEffect(() => {
     const theme = vault.appSettings.theme;
     document.documentElement.setAttribute('data-theme', theme);
@@ -196,7 +206,12 @@ export function FinanceProvider({ children }: { children: React.ReactNode }) {
     if (meta) {
       meta.setAttribute('content', theme === 'dark' ? '#090B10' : '#F3F5F9');
     }
-  }, [vault.appSettings.theme]);
+    if (isNativeApp) {
+      SystemBars.setStyle({
+        style: theme === 'dark' ? SystemBarsStyle.Dark : SystemBarsStyle.Light,
+      }).catch(() => {});
+    }
+  }, [vault.appSettings.theme, isNativeApp]);
 
   const mutateVault = useCallback(
     (updater: (prev: FinanceVault) => FinanceVault) => {
@@ -279,7 +294,7 @@ export function FinanceProvider({ children }: { children: React.ReactNode }) {
         ...prev,
         serverOnline: false,
         status: 'offline',
-        message: 'Servidor local do PC offline (dados salvos no iPhone)',
+        message: 'Servidor local do PC offline (dados salvos no celular)',
       }));
       return false;
     }
@@ -898,6 +913,8 @@ export function FinanceProvider({ children }: { children: React.ReactNode }) {
     () => ({
       vault,
       isNativeIos,
+      isNativeApp,
+      nativePlatform,
       hasPcSync,
       selectedMonth,
       setSelectedMonth,
@@ -948,6 +965,8 @@ export function FinanceProvider({ children }: { children: React.ReactNode }) {
     [
       vault,
       isNativeIos,
+      isNativeApp,
+      nativePlatform,
       hasPcSync,
       selectedMonth,
       setSelectedMonth,

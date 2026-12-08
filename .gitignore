@@ -3,6 +3,17 @@ dist/
 data/
 build_ios/
 release-ipa/
+release-apk/
+.keystore/
 .DS_Store
 *.ipa
+*.apk
+*.aab
+*.jks
+*.keystore
 ios/App/Pods/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/release.jks

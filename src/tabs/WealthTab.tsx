@@ -19,6 +19,7 @@ import {
   computeNetWorth,
   simulateCompoundInterest,
 } from '../core/financeEngine';
+import { exportTextFile } from '../core/fileExport';
 import { exportVaultJSON } from '../core/importExport';
 import {
   formatBRL,
@@ -66,7 +67,7 @@ export function WealthTab({
 }) {
   const {
     vault,
-    isNativeIos,
+    isNativeApp,
     hasPcSync,
     syncState,
     pushToServer,
@@ -174,13 +175,11 @@ export function WealthTab({
 
   const handleExportJSON = () => {
     const raw = exportVaultJSON(vault);
-    const blob = new Blob([raw], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `nexofin-backup-${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
+    void exportTextFile(
+      `nexofin-backup-${new Date().toISOString().slice(0, 10)}.json`,
+      raw,
+      'application/json',
+    );
   };
 
   const handleImportJSON = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -600,7 +599,7 @@ export function WealthTab({
 
       {subTab === 'settings' && (
         <div className="form-grid">
-          {!isNativeIos && (
+          {!isNativeApp && (
             <div className="card form-grid">
               <div className="section-head" style={{ marginBottom: 0 }}>
                 <h3 className="section-title">
@@ -609,7 +608,7 @@ export function WealthTab({
                   ) : (
                     <CloudOff size={16} color="var(--text-secondary)" />
                   )}
-                  {hasPcSync ? 'Sincronização Wi-Fi com seu PC' : 'Instalação Permanente no iPhone'}
+                  {hasPcSync ? 'Sincronização Wi-Fi com seu PC' : 'Instalação Permanente no Celular'}
                 </h3>
                 {hasPcSync && (
                   <span className={`pill ${syncState.serverOnline ? 'good' : ''}`}>
@@ -647,11 +646,11 @@ export function WealthTab({
 
               <button type="button" className="btn btn-block" onClick={onOpenInstall}>
                 <Smartphone size={16} color="var(--accent)" />
-                Abrir QR Code & Instalar no iPhone 16
+                Abrir QR Code & Instalar (Android / iPhone)
               </button>
 
               <button type="button" className="btn btn-block" onClick={onToggleIphoneFrame}>
-                {iphoneFrameMode ? 'Desativar Moldura iPhone no PC' : 'Visualizar na Moldura iPhone 16 (393x852)'}
+                {iphoneFrameMode ? 'Desativar Moldura Mobile no PC' : 'Visualizar na Moldura Mobile (393x852)'}
               </button>
             </div>
           )}
@@ -725,7 +724,7 @@ export function WealthTab({
               <input
                 ref={jsonInputRef}
                 type="file"
-                accept=".json"
+                accept=".json,application/json,text/plain"
                 style={{ display: 'none' }}
                 onChange={handleImportJSON}
               />
